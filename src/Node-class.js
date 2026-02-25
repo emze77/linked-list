@@ -1,3 +1,8 @@
 export default class Node {
-  constructor ()
+  constructor(value) {
+    this.value = value ?? null;
+  }
+
+  nextNode = null
+
 }
