@@ -66,6 +66,19 @@ describe("LinkedList", () => {
     expect(foo.head()).toBeUndefined()
   })
 
+  it("should return value of tail with corresponding method", () => {
+    const foo = new LinkedList
+    foo.append("bar")
+    foo.append("baz")
+    foo.append("qux")
+    expect(foo.tail()).toBe("qux")
+  })
+
+  it("should return 'undefined' when .tail is called and list is empty", () => {
+    const foo = new LinkedList
+    expect(foo.tail()).toBeUndefined()
+  })
+
 
 
 

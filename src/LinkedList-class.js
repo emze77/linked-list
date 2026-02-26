@@ -37,6 +37,17 @@ export default class LinkedList {
     return this.start.nextNode?.value
   }
 
+  tail() {
+    let cursor = this.start
+
+    while (cursor.nextNode !== null) {
+      cursor = cursor.nextNode
+    }
+
+    return cursor.value
+  }
+
+
 
 
 }
