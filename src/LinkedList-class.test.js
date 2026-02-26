@@ -2,6 +2,8 @@ import LinkedList from "./LinkedList-class.js";
 
 describe("LinkedList", () => {
 
+
+
   it("should create new instance when assigned to a variable.", () => {
     const foo = new LinkedList
     expect(foo).toBeInstanceOf(LinkedList)
@@ -11,7 +13,6 @@ describe("LinkedList", () => {
     const foo = new LinkedList
     foo.append("a")
     foo.append("b")
-
     expect(foo.start.nextNode.value).toBe("a")
     expect(foo.start.nextNode.nextNode.value).toBe("b")
   })
@@ -40,9 +41,33 @@ describe("LinkedList", () => {
     foo.prepend("c")
     expect(foo.start.nextNode.value).toBe("c")
     expect(foo.start.nextNode.nextNode.nextNode.value).toBe("b")
-
-
   })
+
+  it("should count the nodes with corresponding method", () => {
+    const foo = new LinkedList
+    let times = 50
+    while (times !== 0) {
+      foo.append("bar")
+      times--
+    }
+    foo.prepend("baz")
+    expect(foo.size()).toBe(51)
+  })
+
+  it("should return value of head with corresponding method", () => {
+    const foo = new LinkedList
+    foo.append("bar")
+    foo.append("baz")
+    expect(foo.head()).toBe("bar")
+  })
+
+  it("should return 'undefined' when .head is called and list is empty", () => {
+    const foo = new LinkedList
+    expect(foo.head()).toBeUndefined()
+  })
+
+
+
 
 
 })

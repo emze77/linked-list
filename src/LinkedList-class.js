@@ -6,7 +6,6 @@ export default class LinkedList {
 
   append(value) {
     const node = new Node(value)
-    // one more ".nextNode" until value is null
     let cursor = this.start
 
     while (cursor.nextNode !== null) {
@@ -17,30 +16,28 @@ export default class LinkedList {
   }
 
   prepend(value) {
-    // const node = new Node(value);
     const existing = { ...this.start.nextNode }
-    const newBeginning = { nextNode: { nextNode: existing, value: value } }
-    this.start = newBeginning
+    const prepending = { nextNode: { nextNode: existing, value: value } }
+    this.start = prepending
   }
 
-}
+  size() {
+    let counter = 0
+    let cursor = this.start
 
-
-/*
-How does a LinkedList look like??
-
-{
-  value: "a",
-  nextNode: {
-    value: "b",
-    nextNode: {
-      value: "c", 
-      nextNode: {
-      }
+    while (cursor.nextNode !== null) {
+      cursor = cursor.nextNode
+      counter++
     }
+
+    return counter
   }
+
+  head() {
+    return this.start.nextNode?.value
+  }
+
+
+
 }
 
-
-
-*/
