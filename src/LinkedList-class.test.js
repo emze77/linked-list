@@ -23,15 +23,22 @@ function moveCursorTo(index) {
   return cursor
 }
 
-describe("LinkedList test-function: appendListStringEntries", () => {
+describe("Test-function: appendListStringEntries", () => {
 
   beforeEach(() => {
     foo = new LinkedList
   })
 
+
+
   it("appends as many entries as given in parameter", () => {
     const counter = appendListStringEntries(50)
     expect(counter).toBe(50)
+  })
+
+  it("in an former empty list, the first entry is on index 0", () => {
+    appendListStringEntries(1)
+    expect(foo.start.nextNode.value).toBe("val-0")
   })
 
   it("appends a list of entries starting with value 'val-0', then 'val-1' and so on", () => {
@@ -146,6 +153,26 @@ describe("LinkedList", () => {
     expect(foo.contains("baz")).toBe(false)
   })
 
+  it("returns index of node containing given value by findIndex-method", () => {
+    appendListStringEntries(20)
+    expect(foo.findIndex("val-0")).toBe(0)
+    expect(foo.findIndex("val-19")).toBe(19)
+  })
+
+  it("with multiple similar values in list, findIndex-method returns index of first", () => {
+    foo.append("bar")
+    foo.append("baz")
+    foo.append("qux")
+    foo.append("baz")
+    expect(foo.findIndex("baz")).toBe(1)
+  })
+
+  it("returns -1 when given value of findIndex-method is not in the list", () => {
+    appendListStringEntries(10)
+    expect(foo.findIndex("baz")).toBe(-1)
+    expect(foo.findIndex({ number: 1 })).toBe(-1)
+
+  })
 
 
 

@@ -74,15 +74,30 @@ export default class LinkedList {
 
   contains(value) {
     let cursor = this.start
-
     while (cursor.nextNode !== null) {
       if (cursor.value === value) return true
       cursor = cursor.nextNode
     }
-
     return false
-
   }
+
+  findIndex(value) {
+    let cursor = this.start.nextNode
+    let counter = 0
+
+    while (cursor.nextNode !== null) {
+      if (cursor.value === value) return counter
+      counter++
+      cursor = cursor.nextNode
+    }
+
+    if (cursor.value === value) return counter
+    return -1
+  }
+
+
+
+
 
 
 
