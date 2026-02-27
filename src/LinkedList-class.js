@@ -85,14 +85,27 @@ export default class LinkedList {
     let cursor = this.start.nextNode
     let counter = 0
 
-    while (cursor.nextNode !== null) {
+    while (cursor !== null) {
       if (cursor.value === value) return counter
       counter++
       cursor = cursor.nextNode
     }
-
-    if (cursor.value === value) return counter
     return -1
+  }
+
+  toString() {
+    if (this.size() === 0) return ""
+
+    let cursor = this.start.nextNode
+    let string = ""
+
+    while (cursor !== null) {
+      string += ` ( ${cursor.value} ) ->`
+      cursor = cursor.nextNode
+    }
+
+    string += " null"
+    return string
   }
 
 

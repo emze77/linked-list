@@ -174,6 +174,18 @@ describe("LinkedList", () => {
 
   })
 
+  it("prints LinkedList as strings with toString-method", () => {
+    appendListStringEntries(2)
+    expect(foo.toString()).toBe(" ( val-0 ) -> ( val-1 ) -> null")
+
+    foo.append("baz")
+    expect(foo.toString()).toBe(" ( val-0 ) -> ( val-1 ) -> ( baz ) -> null")
+  })
+
+  it("returns empty string when list is empty and toString-method is called", () => {
+    expect(foo.toString()).toBe("")
+  })
+
 
 
 
