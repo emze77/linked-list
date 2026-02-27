@@ -110,6 +110,21 @@ describe("LinkedList", () => {
     expect(foo.at(3)).toBe("val-3")
   })
 
+  it("throws an Error, when index of the at-method isn't a positive integer", () => {
+    appendListStringEntries(5)
+
+    expect(() => foo.at(-4)).toThrow()
+    expect(() => foo.at([2, 4])).toThrow()
+    expect(() => foo.at({ number: 2 })).toThrow()
+    expect(() => foo.at()).toThrow()
+    expect(() => foo.at(null)).toThrow()
+  })
+
+  it("returns 'undefined' when index in at-method higher then list-size", () => {
+    appendListStringEntries(5)
+    expect(foo.at(5)).toBeUndefined()
+  })
+
 
 
 
