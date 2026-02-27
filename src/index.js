@@ -4,6 +4,9 @@ const foo = new LinkedList
 foo.append("a")
 foo.append("b")
 foo.prepend("c")
+const lastHeadValue = foo.pop()
+console.log(lastHeadValue)
 
-console.log(JSON.stringify(foo.start, null, 2))
+
+// console.log(JSON.stringify(foo.start, null, 2))
 

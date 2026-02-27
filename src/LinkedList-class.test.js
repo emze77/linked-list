@@ -2,8 +2,6 @@ import LinkedList from "./LinkedList-class.js";
 
 let foo
 
-
-
 function appendListStringEntries(times) {
   let testCounter = 0
 
@@ -43,8 +41,6 @@ describe("LinkedList test-function: appendListStringEntries", () => {
   })
 
 })
-
-
 
 describe("LinkedList", () => {
 
@@ -88,7 +84,7 @@ describe("LinkedList", () => {
 
   it("returns value of head with corresponding method", () => {
     appendListStringEntries(10)
-    expect(foo.head()).toBe("val-0")
+    expect(foo.head()).toBe("val-9")
   })
 
   it("returns 'undefined' when .head is called and list is empty", () => {
@@ -97,7 +93,7 @@ describe("LinkedList", () => {
 
   it("returns value of tail with corresponding method", () => {
     appendListStringEntries(40)
-    expect(foo.tail()).toBe("val-39")
+    expect(foo.tail()).toBe("val-0")
   })
 
   it("returns 'undefined' when .tail is called and list is empty", () => {
@@ -112,7 +108,6 @@ describe("LinkedList", () => {
 
   it("throws an Error, when index of the at-method isn't a positive integer", () => {
     appendListStringEntries(5)
-
     expect(() => foo.at(-4)).toThrow()
     expect(() => foo.at([2, 4])).toThrow()
     expect(() => foo.at({ number: 2 })).toThrow()
@@ -124,6 +119,34 @@ describe("LinkedList", () => {
     appendListStringEntries(5)
     expect(foo.at(5)).toBeUndefined()
   })
+
+  it("remove head node with pop-method", () => {
+    appendListStringEntries(10)
+    foo.pop()
+    expect(foo.size()).toBe(9)
+    expect(foo.at(8)).toBe("val-8")
+  })
+
+  it("returns current head value with pop-method", () => {
+    appendListStringEntries(5)
+    expect(foo.pop()).toBe("val-4")
+  })
+
+  it("returns 'undefined' when using pop-method on empty list", () => {
+    expect(foo.pop()).toBeUndefined()
+  })
+
+  it("returns true if passed in value on contains-method is in the list", () => {
+    appendListStringEntries(10)
+    expect(foo.contains("val-8")).toBe(true)
+  })
+
+  it("returns false if passed in value on contains-method is not in the list", () => {
+    appendListStringEntries(10)
+    expect(foo.contains("baz")).toBe(false)
+  })
+
+
 
 
 

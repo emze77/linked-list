@@ -44,11 +44,11 @@ export default class LinkedList {
     return counter
   }
 
-  head() {
+  tail() {
     return this.start.nextNode?.value
   }
 
-  tail() {
+  head() {
     const cursor = this.#moveCursorToEnd()
     return cursor.value
   }
@@ -63,6 +63,25 @@ export default class LinkedList {
     } else {
       return this.#moveCursorTo(index).value
     }
+  }
+
+  pop() {
+    const headValue = this.#moveCursorToEnd().value
+    const secondLast = this.#moveCursorTo(this.size() - 2)
+    secondLast.nextNode = null
+    return headValue
+  }
+
+  contains(value) {
+    let cursor = this.start
+
+    while (cursor.nextNode !== null) {
+      if (cursor.value === value) return true
+      cursor = cursor.nextNode
+    }
+
+    return false
+
   }
 
 
