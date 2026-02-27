@@ -4,6 +4,14 @@ export default class LinkedList {
 
   start = { nextNode: null }
 
+  #moveCursorTo(index) {
+    let cursor = this.start
+    for (let counter = 0; counter <= index; counter++) {
+      cursor = cursor.nextNode
+    }
+    return cursor
+  }
+
   append(value) {
     const node = new Node(value)
     let cursor = this.start
@@ -46,6 +54,12 @@ export default class LinkedList {
 
     return cursor.value
   }
+
+  at(index) {
+    return this.#moveCursorTo(index).value
+  }
+
+
 
 
 
