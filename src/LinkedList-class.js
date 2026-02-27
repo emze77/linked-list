@@ -12,14 +12,17 @@ export default class LinkedList {
     return cursor
   }
 
-  append(value) {
-    const node = new Node(value)
+  #moveCursorToEnd() {
     let cursor = this.start
-
     while (cursor.nextNode !== null) {
       cursor = cursor.nextNode
     }
+    return cursor
+  }
 
+  append(value) {
+    const node = new Node(value)
+    const cursor = this.#moveCursorToEnd()
     cursor.nextNode = node
   }
 
@@ -46,17 +49,20 @@ export default class LinkedList {
   }
 
   tail() {
-    let cursor = this.start
-
-    while (cursor.nextNode !== null) {
-      cursor = cursor.nextNode
-    }
-
+    const cursor = this.#moveCursorToEnd()
     return cursor.value
   }
 
   at(index) {
-    return this.#moveCursorTo(index).value
+    if (!Number.isInteger(index) || index < 0) {
+      throw new Error('Input of .at() is not a positive integer!')
+    }
+
+    if (index >= this.size()) {
+      return undefined
+    } else {
+      return this.#moveCursorTo(index).value
+    }
   }
 
 
